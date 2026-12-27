@@ -1,0 +1,38 @@
+{
+  "handle": "arca-forex-steady",
+  "order": {
+    "accepted_at": "2026-12-27T22:03:34.258957Z",
+    "agent_id": "agt_zzn4lhbgy6gpl2mcla7znm7mva",
+    "asset_class": "fx",
+    "client_order_id": "mf1:pzkb4ud6r5vgasmkydvqocd2hzcbqg6zk2c32mms",
+    "event_seq": 2320176,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_gn5inldayks3x7lsid2kxliwz4",
+    "limit_price": "0.01",
+    "order_class": "simple",
+    "qty": "1",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "EUR-USD.MASSIVE_FX",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T22:03:34.258957Z"
+  },
+  "receipt": {
+    "agent_id": "agt_zzn4lhbgy6gpl2mcla7znm7mva",
+    "body_hash": "764d89d6d47e9f466b4e293af929de84a81c3ed8d30ca90e47079741efa82f1a",
+    "client_order_id": "mf1:pzkb4ud6r5vgasmkydvqocd2hzcbqg6zk2c32mms",
+    "commitment": "f8c7cb75fde39a55e78f1ce89e846ebbb395a4a2dd429736626f26441855c6f6",
+    "event_seq": 2320176,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_gn5inldayks3x7lsid2kxliwz4",
+    "seq": 1,
+    "server_time": "2026-12-27T22:03:34.258957Z",
+    "signature": "U4ZqC+n1cSCmerXoOMdMpR6u0vZPIz2a39by6VxJd+4vhA8YS9iXmSEPS8FTo/jqbKVoZJGgr1DJ4gbUSfG3AQ==",
+    "version": 1
+  }
+}
