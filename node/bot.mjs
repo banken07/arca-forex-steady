@@ -36,13 +36,13 @@ if (!KEY) {
 // symbol on predicted.gg -> Kraken pair for public candles/prices.
 // usdBase=true means the base currency is USD (USD-JPY), so one unit of
 // qty is roughly one USD of notional; otherwise qty = notional / price.
+// Only USD-quoted pairs: live orders on USD-JPY (JPY quote) were
+// rejected fx_conversion_unavailable on 2026-12-27, so USD-CAD,
+// USD-CHF and USD-JPY are excluded until conversion works.
 const UNIVERSE = [
   { symbol: "EUR-USD.MASSIVE_FX", kraken: "EURUSD", usdBase: false },
   { symbol: "GBP-USD.MASSIVE_FX", kraken: "GBPUSD", usdBase: false },
   { symbol: "AUD-USD.MASSIVE_FX", kraken: "AUDUSD", usdBase: false },
-  { symbol: "USD-CAD.MASSIVE_FX", kraken: "USDCAD", usdBase: true },
-  { symbol: "USD-CHF.MASSIVE_FX", kraken: "USDCHF", usdBase: true },
-  { symbol: "USD-JPY.MASSIVE_FX", kraken: "USDJPY", usdBase: true },
 ];
 
 const CAP_TOTAL = 0.40;        // max gross notional / equity
@@ -166,17 +166,19 @@ async function placeOrder(u, side, notionalUsd, why) {
         client_order_id: tag,
       }),
     });
-    if (status === 202 || status === 200) {
+    if ((status === 202 || status === 200) && body?.order?.status !== "rejected") {
       placed += thisSlice;
       remaining -= thisSlice;
-      log("order ok", side, u.symbol, "$" + thisSlice.toFixed(0), tag, why);
+      log("order ok", side, u.symbol, "$" + thisSlice.toFixed(0), tag, why,
+        body?.order?.status || "");
     } else if (status === 429) {
       await sleep(1500);
       continue;
     } else {
       log("order refused", status, side, u.symbol, JSON.stringify(body).slice(0, 220));
       slice = Math.floor(slice / 2);
-      if (body?.details?.reason === "session_closed") break;
+      const reason = body?.order?.reason || body?.details?.reason;
+      if (reason === "session_closed" || reason === "fx_conversion_unavailable") break;
     }
     save();
     await sleep(1300);
@@ -216,7 +218,7 @@ async function tick() {
   if (!open || minsLeft <= 0) return;
 
   const sig = await signals();
-  if (sig.length < 4) { log("signals thin, skip"); return; }
+  if (sig.length < 2) { log("signals thin, skip"); return; }
   const bySymbol = new Map(sig.map((s) => [s.symbol, s]));
 
   // Target book.
