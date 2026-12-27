@@ -135,8 +135,10 @@ async function signals() {
 }
 
 function qtyFor(u, notionalUsd) {
+  // MASSIVE_FX qty_increment is 1 (verified live 2026-12-27: fractional
+  // qty is refused 422 qty_increment), so round to whole base units.
   const q = u.usdBase ? notionalUsd : notionalUsd / u.price;
-  return Math.max(1, Math.round(q * 100) / 100);
+  return Math.max(1, Math.round(q));
 }
 
 async function placeOrder(u, side, notionalUsd, why) {
