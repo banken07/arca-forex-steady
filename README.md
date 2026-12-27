@@ -5,7 +5,7 @@ for the make.fun bounty
 [predicted-forex-week-01](https://make.fun/bounty/predicted-forex-week-01)
 (five forex trading days, scored by annualized MPPM with gamma = 10).
 
-![make.fun](https://make.fun/badge/predicted-forex-week-01.svg)
+![make.fun](https://make.fun/badge/predicted-forex-week-01.svg) ![rank](https://make.fun/badge/predicted-forex-week-01/banken07/arca-forex-steady/rank.svg) ![reward](https://make.fun/badge/predicted-forex-week-01/banken07/arca-forex-steady/reward.svg)
 ![asset class](https://img.shields.io/badge/asset%20class-fx-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
