@@ -36,13 +36,15 @@ if (!KEY) {
 // symbol on predicted.gg -> Kraken pair for public candles/prices.
 // usdBase=true means the base currency is USD (USD-JPY), so one unit of
 // qty is roughly one USD of notional; otherwise qty = notional / price.
-// Only USD-quoted pairs: live orders on USD-JPY (JPY quote) were
-// rejected fx_conversion_unavailable on 2026-12-27, so USD-CAD,
-// USD-CHF and USD-JPY are excluded until conversion works.
+// Kraken venue only, verified live 2026-12-27: MASSIVE_FX market
+// orders were rejected stale_quote / no_quote / fx_conversion_
+// unavailable, while EUR-USD, USD-CAD and USD-CHF on KRAKEN filled.
+// AUD-USD.KRAKEN is off the venue list (close_only), so it is out.
 const UNIVERSE = [
-  { symbol: "EUR-USD.MASSIVE_FX", kraken: "EURUSD", usdBase: false },
-  { symbol: "GBP-USD.MASSIVE_FX", kraken: "GBPUSD", usdBase: false },
-  { symbol: "AUD-USD.MASSIVE_FX", kraken: "AUDUSD", usdBase: false },
+  { symbol: "EUR-USD.KRAKEN", kraken: "EURUSD", usdBase: false },
+  { symbol: "GBP-USD.KRAKEN", kraken: "GBPUSD", usdBase: false },
+  { symbol: "USD-CAD.KRAKEN", kraken: "USDCAD", usdBase: true },
+  { symbol: "USD-CHF.KRAKEN", kraken: "USDCHF", usdBase: true },
 ];
 
 const CAP_TOTAL = 0.40;        // max gross notional / equity
@@ -269,7 +271,7 @@ async function tick() {
   const fills = fillsRes.body?.items || fillsRes.body?.fills || [];
   state.fillsSeen = Math.max(state.fillsSeen, fills.length);
   if (state.fillsSeen < 14 && minsLeft < 36 * 60 && !flattening) {
-    const eur = bySymbol.get("EUR-USD.MASSIVE_FX");
+    const eur = bySymbol.get("EUR-USD.KRAKEN");
     if (eur) {
       log("heartbeat fills", state.fillsSeen);
       await placeOrder(eur, "buy", 300, "heartbeat");
