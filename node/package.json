@@ -1,0 +1,1 @@
+{"description":"Anti-churn forex trend bot for make.fun predicted-forex-week-01 on predicted.gg","engines":{"node":">=22"},"license":"MIT","name":"arca-forex-steady","private":true,"scripts":{"bind":"node bind.mjs","bot":"node bot.mjs"},"type":"module","version":"1.0.0"}
