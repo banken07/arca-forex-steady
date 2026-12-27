@@ -86,7 +86,9 @@ async function api(path, opts = {}) {
 async function fxOpen() {
   const { body } = await api("/v1/clock");
   const fx = (body?.classes || []).find((c) => c.asset_class === "fx");
-  return fx ? fx.session === "open" : false;
+  // Clock reports session "regular" while fx trades (verified live
+  // 2026-12-27T22:04Z); "closed" is the only non-trading session.
+  return fx ? fx.session !== "closed" && fx.takes_market_orders !== false : false;
 }
 
 async function candles(pair) {
